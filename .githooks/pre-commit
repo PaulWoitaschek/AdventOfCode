@@ -1,9 +1,12 @@
 #!/bin/sh
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.kt' '*.kts')
+[ -z "$staged" ] && exit 0
 
-if ./gradlew --quiet spotlessCheck > /dev/null 2>&1; then
-  exit 0
+# Re-adding a partly staged file would pull in the unstaged part
+if ! git diff --quiet -- $staged; then
+  echo "Some staged files also have unstaged changes. Stage or stash them first." >&2
+  exit 1
 fi
 
 ./gradlew --quiet spotlessApply || exit 1
-echo "Formatted the code. Stage the changes and commit again." >&2
-exit 1
+git add -- $staged
