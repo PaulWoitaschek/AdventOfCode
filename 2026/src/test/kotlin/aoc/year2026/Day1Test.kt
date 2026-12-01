@@ -2,11 +2,12 @@ package aoc.year2026
 
 import aoc.library.solvePart1
 import aoc.library.solvePart2
-import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
+import org.junit.jupiter.api.Test
 
 class Day1Test {
-  private val testInput: String = """
+  private val testInput: String =
+    """
     57
     57
     55
@@ -28,7 +29,8 @@ class Day1Test {
     43
     43
     76
-  """.trimIndent()
+    """
+      .trimIndent()
 
   @Test
   fun part1TestInput() {
