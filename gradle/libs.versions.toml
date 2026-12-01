@@ -20,4 +20,4 @@ kotlin-powerAssertPlugin = { module = "org.jetbrains.kotlin:kotlin-power-assert"
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-jetbrains-compose = {id="org.jetbrains.compose", version="1.12.2"}
+jetbrains-compose = {id="org.jetbrains.compose", version="1.13.0"}
