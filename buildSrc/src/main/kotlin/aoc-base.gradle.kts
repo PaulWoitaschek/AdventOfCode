@@ -8,7 +8,10 @@ plugins {
 }
 
 kotlin {
-  jvmToolchain(17)
+  jvmToolchain(25)
+  compilerOptions {
+    freeCompilerArgs.add("-Xfull-value-classes")
+  }
 }
 
 @OptIn(ExperimentalKotlinGradlePluginApi::class)
