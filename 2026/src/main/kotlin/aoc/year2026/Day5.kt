@@ -36,12 +36,12 @@ object Day5 : Puzzle<Int, Int>(day = 5) {
   fun Int.applyInstruction(instruction: Instruction): Int {
     return when (instruction) {
       is Instruction.Append -> this * 10 + instruction.value
-      Instruction.Back -> if (this < 10) 0 else this / 10
+      Instruction.Back -> this / 10
       is Instruction.Div -> this / instruction.value
       is Instruction.Multiply -> this * instruction.value
-      Instruction.Oct -> this.toString(8).toInt()
+      Instruction.Oct -> toString(8).toInt()
       is Instruction.Replace ->
-        this.toString()
+        toString()
           .replace(instruction.current.toString(), instruction.replacement.toString())
           .toInt()
     }.takeUnless { it > 9999 } ?: this
