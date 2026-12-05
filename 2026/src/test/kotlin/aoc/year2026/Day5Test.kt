@@ -2,7 +2,6 @@ package aoc.year2026
 
 import aoc.library.solvePart1
 import aoc.library.solvePart2
-import kotlin.test.Ignore
 import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -18,8 +17,8 @@ class Day5Test {
   @Test
   fun octalTest() {
     with(Day5) {
-      assertEquals(173, 123L.applyInstruction(Day5.Instruction.Oct))
-      assertEquals(255, 173L.applyInstruction(Day5.Instruction.Oct))
+      assertEquals(173, 123.applyInstruction(Day5.Instruction.Oct))
+      assertEquals(255, 173.applyInstruction(Day5.Instruction.Oct))
     }
   }
 
@@ -29,14 +28,12 @@ class Day5Test {
   }
 
   @Test
-  @Ignore
   fun part2TestInput() {
-    assertEquals(42, Day5.solvePart2(testInput))
+    assertEquals(35332647, Day5.solvePart2(testInput))
   }
 
   @Test
-  @Ignore
   fun part2() {
-    assertEquals(42, Day5.solvePart2())
+    assertEquals(41762945, Day5.solvePart2())
   }
 }

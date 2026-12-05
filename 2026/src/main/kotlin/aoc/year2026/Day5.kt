@@ -2,9 +2,9 @@ package aoc.year2026
 
 import aoc.library.Puzzle
 
-object Day5 : Puzzle<Long, Long>(day = 5) {
+object Day5 : Puzzle<Int, Int>(day = 5) {
 
-  override fun solvePart1(input: String): Long {
+  override fun solvePart1(input: String): Int {
     val allInstructions = input.split(" ").map(Instruction::parse)
 
     val combinations = mutableListOf<List<Instruction>>()
@@ -14,7 +14,6 @@ object Day5 : Puzzle<Long, Long>(day = 5) {
         combinations.add(current)
         return
       }
-
       allInstructions.forEach { instruction ->
         findCombinations(current + instruction)
       }
@@ -25,50 +24,40 @@ object Day5 : Puzzle<Long, Long>(day = 5) {
     }
 
     return combinations
-      .map {
-        solve(it)
+      .map { instructions ->
+        instructions.fold(0) { sum, instruction ->
+          sum.applyInstruction(instruction).takeIf { it < 10000 } ?: sum
+        }
       }
       .distinct()
       .sum()
   }
 
-  fun Long.applyInstruction(instruction: Instruction): Long {
-    val value = this
+  fun Int.applyInstruction(instruction: Instruction): Int {
     return when (instruction) {
-      is Instruction.Append -> {
-        "${value}${instruction.value}".toLong()
-      }
-      Instruction.Back -> {
-        if (value < 10) {
-          0
-        } else value.toString().dropLast(1).toLong()
-      }
-      is Instruction.Div -> {
-        value.floorDiv(instruction.value)
-      }
-      is Instruction.Multiply -> {
-        value * instruction.value
-      }
-      Instruction.Oct -> {
-        value.toString(8).toLong()
-      }
-      is Instruction.Replace -> {
-        value
-          .toString()
+      is Instruction.Append -> this * 10 + instruction.value
+      Instruction.Back -> if (this < 10) 0 else this / 10
+      is Instruction.Div -> this / instruction.value
+      is Instruction.Multiply -> this * instruction.value
+      Instruction.Oct -> this.toString(8).toInt()
+      is Instruction.Replace ->
+        this.toString()
           .replace(instruction.current.toString(), instruction.replacement.toString())
-          .toLong()
+          .toInt()
+    }.takeUnless { it > 9999 } ?: this
+  }
+
+  override fun solvePart2(input: String): Int {
+    val allInstructions = input.split(" ").map(Instruction::parse)
+    val checked = mutableSetOf<Int>()
+    fun runInstructions(number: Int) {
+      if (!checked.add(number)) return
+      allInstructions.forEach { instruction ->
+        runInstructions(number.applyInstruction(instruction))
       }
     }
-  }
-
-  private fun solve(instructions: List<Instruction>): Long {
-    return instructions.fold(0L) { sum, instruction ->
-      sum.applyInstruction(instruction)
-    }
-  }
-
-  override fun solvePart2(input: String): Long {
-    TODO()
+    runInstructions(0)
+    return checked.sum()
   }
 
   sealed interface Instruction {
