@@ -12,6 +12,7 @@ kotlin {
   compilerOptions {
     freeCompilerArgs.add("-Xfull-value-classes")
     allWarningsAsErrors.set(true)
+    progressiveMode.set(true)
   }
 }
 
