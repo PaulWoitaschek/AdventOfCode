@@ -11,6 +11,7 @@ kotlin {
   jvmToolchain(25)
   compilerOptions {
     freeCompilerArgs.add("-Xfull-value-classes")
+    allWarningsAsErrors.set(true)
   }
 }
 

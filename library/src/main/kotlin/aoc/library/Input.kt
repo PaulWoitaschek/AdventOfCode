@@ -47,7 +47,7 @@ fun aocInput(
     check(response.isSuccessful) {
       "Failed to download input for $year day $day: ${response.code}"
     }
-    response.body!!.use {
+    response.body.use {
       it.source().use { source ->
         file.sink().buffer().use { output ->
           output.writeAll(source)

@@ -24,7 +24,7 @@ object Day25 : Puzzle<Int, Unit>(day = 25) {
   private fun parse(input: String): Pair<List<List<Int>>, List<List<Int>>> {
     val keys = mutableListOf<List<Int>>()
     val locks = mutableListOf<List<Int>>()
-    input.split("\n\n").map {
+    input.split("\n\n").forEach {
       val lines = it.lines()
       val isKey = lines[0][0] == '#'
       val pins =

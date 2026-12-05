@@ -7,7 +7,7 @@ object Day9 : Puzzle<Long, Long>(day = 9) {
   override fun solvePart1(input: String): Long {
     val blocks = mutableListOf<Int>()
     var id = 0
-    input.toList().chunked(2) {
+    input.toList().chunked(2).forEach {
       repeat(it.first().digitToInt()) {
         blocks += id
       }
@@ -36,7 +36,7 @@ object Day9 : Puzzle<Long, Long>(day = 9) {
   override fun solvePart2(input: String): Long {
     val blocks = mutableListOf<Block>()
     var id = -1
-    input.toList().chunked(2) {
+    input.toList().chunked(2).forEach {
       id++
       blocks += Block.FileBlock(id, it[0].digitToInt())
       if (it.size > 1) {
