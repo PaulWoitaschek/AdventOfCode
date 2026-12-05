@@ -1,28 +1,7 @@
 package aoc.year2024
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.WindowState
-import androidx.compose.ui.window.singleWindowApplication
 import aoc.library.Point
 import aoc.library.Puzzle
-import aoc.library.aocInput
-import kotlin.String
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 object Day14 : Puzzle<Int, Int>(day = 14) {
 
@@ -107,47 +86,5 @@ object Day14 : Puzzle<Int, Int>(day = 14) {
             y = (position.y + velocity.y + height) % height,
           ),
       )
-  }
-
-  @JvmStatic
-  fun main(args: Array<String>) {
-    val tileSize = 8.dp
-    singleWindowApplication(
-      title = "Advent of Code in Kotlin",
-      state = WindowState(width = tileSize * DEFAULT_WIDTH, height = tileSize * DEFAULT_HEIGHT),
-    ) {
-      var state by remember { mutableStateOf<Set<Point>>(emptySet()) }
-      LaunchedEffect(Unit) {
-        val steps = mutableListOf<Set<Point>>()
-        solvePart2(
-          aocInput(2024, 14),
-          onStep = {
-            launch {
-              steps += it.map { it.position }.toSet()
-            }
-          },
-        )
-        withContext(Dispatchers.Default) {}
-        steps.forEach {
-          delay(1)
-          state = it
-        }
-      }
-      Column {
-        repeat(DEFAULT_HEIGHT) { y ->
-          Row {
-            repeat(DEFAULT_WIDTH) { x ->
-              val color =
-                if (Point(x, y) in state) {
-                  Color(0xFF228B22)
-                } else {
-                  Color(0xFF001F3F)
-                }
-              Box(Modifier.size(tileSize).background(color))
-            }
-          }
-        }
-      }
-    }
   }
 }
